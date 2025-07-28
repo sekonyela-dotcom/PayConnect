@@ -53,6 +53,20 @@ class RolesController extends Controller
 
         return redirect()->route('roles.view')->with('success', 'Role deleted successfully.');
     }
+
+
+    public function search(Request $request)
+    {
+        $search = $request->input('search');
+
+        // Use LIKE query to match any role names that contain the search string
+        $roles = Roles::where('name', 'LIKE', '%' . $search . '%')
+                    ->orderBy('name')
+                    ->get(['id', 'name']); // Only get necessary fields
+
+        return response()->json($roles);
+    }
+
 }
 
 
