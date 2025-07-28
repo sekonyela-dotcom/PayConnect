@@ -8,36 +8,40 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
     // Register a new user
     public function register(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'surname' => 'required|string|max:255',
-        'email' => 'required|string|email|max:255|unique:users',
-        'password' => 'required|string|min:8|confirmed',
-    ]);
+    {
+        try {
+            $validated = $request->validate([
+                'name' => 'required|string|max:255',
+                'surname' => 'required|string|max:255',
+                'email' => 'required|string|email|max:255|unique:users',
+                'password' => 'required|string|min:8|confirmed',
+            ]);
+    
+            $user = User::create([
+                'name' => $validated['name'],
+                'surname' => $validated['surname'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password']),
+            ]);
+    
+            Auth::login($user);
 
-    $user = User::create([
-        'name' => $validated['name'],
-        'surname' => $validated['surname'],
-        'email' => $validated['email'],
-        'password' => Hash::make($validated['password']),
-    ]);
-
-    Auth::login($user);
-
-    // Send welcome email
-    Mail::to($user->email)->send(new WelcomeMail($user));
-
-    return response()->json([
-        'message' => 'Registration successful. Welcome email sent!',
-        'user' => $user
-    ], 201);
-}
+            Mail::to($user->email)->send(new WelcomeMail($user));
+    
+            return redirect()->route('register')->with('success', 'Registration successful! Welcome email sent.');
+    
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Registration failed: ' . $e->getMessage());
+        }
+    }
+    
+    
 
 
     // Log in an existing user

@@ -8,7 +8,7 @@
 <body>
 
 <nav class="navbar navbar-expand-lg navbar-light bg-light px-4">
-    <a class="navbar-brand" href="#">Laravel Auth</a>
+    <a class="navbar-brand" href="#">Sk GRUD App</a>
 
     <div class="ms-auto">
         @auth

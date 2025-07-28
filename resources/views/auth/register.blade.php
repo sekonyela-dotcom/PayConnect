@@ -34,5 +34,18 @@
         <button type="submit" class="btn btn-primary">Register</button>
         <a href="{{ route('login.form') }}" class="btn btn-link">Already have an account?</a>
     </form>
+    @if (session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+
 </div>
 @endsection
