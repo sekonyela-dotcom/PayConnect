@@ -18,6 +18,11 @@
 
         <button type="submit" class="btn btn-success">Login</button>
         <a href="{{ route('register.form') }}" class="btn btn-link">Don't have an account?</a>
-    </form>
+    </form><br>
+
+    @if(session('error'))
+        <div class="alert alert-danger mt-3">{{ session('error') }}</div>
+     @endif
+    <a href="{{ route('home') }}" class="btn btn-dark">Home</a>
 </div>
 @endsection

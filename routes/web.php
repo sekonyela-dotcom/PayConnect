@@ -42,3 +42,7 @@ Route::put('/roles/update/{id}', [RolesController::class, 'update'])->name('role
 
 // Delete
 Route::delete('/roles/delete/{id}', [RolesController::class, 'destroy'])->name('roles.delete');
+
+//Search 
+Route::get('/roles/search', [RolesController::class, 'search'])->name('roles.search');
+

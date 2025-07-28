@@ -37,6 +37,40 @@
         </fieldset>
     </form>
 
+    <!-- Search Input -->
+<input type="text" id="search" class="form-control" placeholder="Search roles..." autocomplete="off">
+
+<!-- Search Results -->
+<ul id="results" class="list-group mt-2"></ul>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $('#search').on('keyup', function () {
+        let query = $(this).val();
+        if (query.length > 0) {
+            $.ajax({
+                url: "{{ route('roles.search') }}",
+                method: "GET",
+                data: { search: query },
+                success: function (data) {
+                    let results = $('#results');
+                    results.empty();
+                    if (data.length > 0) {
+                        data.forEach(role => {
+                            results.append(`<li class="list-group-item">${role.name}</li>`);
+                        });
+                    } else {
+                        results.append(`<li class="list-group-item text-muted">No roles found</li>`);
+                    }
+                }
+            });
+        } else {
+            $('#results').empty();
+        }
+    });
+</script>
+
+
     <hr>
 
     {{-- Roles Table --}}
