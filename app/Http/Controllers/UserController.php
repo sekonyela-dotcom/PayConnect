@@ -21,6 +21,7 @@ class UserController extends Controller
                 'surname' => 'required|string|max:255',
                 'email' => 'required|string|email|max:255|unique:users',
                 'password' => 'required|string|min:8|confirmed',
+                'user_type' => 'required|string|in:user,admin',
             ]);
     
             $user = User::create([
@@ -28,6 +29,7 @@ class UserController extends Controller
                 'surname' => $validated['surname'],
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
+                'user_type' => $request->user_type,
             ]);
     
             Auth::login($user);

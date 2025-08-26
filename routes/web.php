@@ -6,8 +6,8 @@ use App\Models\Roles;
 use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+    return view('layouts.app');
+});
 
 Route::get('/register', function () {
     return view('auth.register');
