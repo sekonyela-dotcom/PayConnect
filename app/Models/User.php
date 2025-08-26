@@ -22,7 +22,9 @@ class User extends Authenticatable
         'surname',
         'email',
         'password',
+        'profile_picture',
         'user_type', 
+        'delete_token',
     ];
 
     /**

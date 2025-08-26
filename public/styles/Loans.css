@@ -1,0 +1,47 @@
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin-top: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .table thead th {
+            background-color: #28a745;
+            color: white;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .table tbody td {
+            vertical-align: middle;
+            text-align: center;
+        }
+        .table .loan-status-due {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .table .loan-status-paid {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .back-icon {
+            position: absolute;
+            bottom: 20px;
+            left: 100px;   
+        }
+        
+        .back-icon a {
+            color: #28a745;
+            text-decoration: none;
+        }
+        
+        .back-icon svg {
+            width: 50px;
+            height: 50px;
+        }
+        

@@ -70,10 +70,46 @@
             text-decoration: none;
             text-align: center;
         }
+        .link-text {
+            font-size: 20px;
+            color: #555;
+            margin-left: 10px;
+        }
         .error-message {
             color: red;
             margin-bottom: 10px;
         }
+        .success-message {
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: 600;
+         }
+         
+.file-upload {
+    display: flex;
+    align-items: center;
+}
+
+        .file-upload .iconify {
+            font-size: 20px;
+            color: #28a745;
+            margin-right: 10px;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .file-upload .upload-text {
+            color: #28a745;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
         .home-icon-link {
             position: fixed;
             bottom: 20px;
@@ -105,17 +141,23 @@
         <p class="error-message">{{ session('error') }}</p>
     @endif
 
-    <form method="POST" action="{{ route('register') }}">
+    {{-- Display session success message --}}
+    @if (session('success'))
+    <p class="success-message">{{ session('success') }}</p>
+    @endif
+
+
+    <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
         @csrf
 
         <div class="form-group">
-            <label for="firstName">First Name</label>
-            <input id="firstName" name="first_name" type="text" value="{{ old('first_name') }}" required />
+            <label for="name">First Name</label>
+            <input id="name" name="name" type="text" value="{{ old('name') }}" required />
         </div>
 
         <div class="form-group">
-            <label for="lastName">Last Name</label>
-            <input id="lastName" name="last_name" type="text" value="{{ old('last_name') }}" required />
+            <label for="surname">Last Name</label>
+            <input id="surname" name="surname" type="text" value="{{ old('surname') }}" required />
         </div>
 
         <div class="form-group">
@@ -123,10 +165,30 @@
             <input id="email" name="email" type="email" value="{{ old('email') }}" required />
         </div>
 
+
+        <div class="form-group">
+        <label>Insert Profile Picture (Optional)</label>
+        <div class="file-upload">
+            <label for="profile_picture" style="cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <span class="iconify" data-icon="mdi:image-outline"></span>
+                <span class="upload-text">Upload a picture</span>
+                <span id="file-name" style="display: none; font-weight: bold; color: green;"></span>
+            </label>
+            <input type="file" name="profile_picture" accept="image/*" id="profile_picture" style="display: none;">
+        </div>
+        @error('profile_picture')
+            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+
         <div class="form-group">
             <label for="password">Password</label>
             <input id="password" name="password" type="password" required />
         </div>
+        
+        
+
 
         <div class="form-group">
             <label for="password_confirmation">Confirm Password</label>
@@ -134,10 +196,11 @@
         </div>
 
         <div class="form-group">
-            <label for="userType">User Type</label>
             <select id="userType" name="user_type" required>
-                <option value="Lender" {{ old('user_type') == 'Lender' ? 'selected' : '' }}>Lender</option>
-                <option value="Borrower" {{ old('user_type') == 'Borrower' ? 'selected' : '' }}>Borrower</option>
+            <option value="" disabled {{ old('user_type') ? '' : 'selected' }}>Select Account Type</option>
+            <option value="Lender" {{ old('user_type') == 'Lender' ? 'selected' : '' }}>Lender</option>
+            <option value="Borrower" {{ old('user_type') == 'Borrower' ? 'selected' : '' }}>Borrower</option>
+
             </select>
         </div>
 
@@ -146,10 +209,10 @@
             <button type="reset" class="reset-button">Reset</button>
         </div>
     </form>
-
-    <p class="link">
-        Already have an account? <a href="{{ route('login.form') }}" style="color:#22c55e;">Click here</a>
-    </p>
+    <br>
+     <span class="link-text">
+       Already have an account?  <a href="{{ route('login.form') }}" style="color:#22c55e;">Click here</a>
+    </span>
 
     <a href="{{ url('/') }}" title="Home" style="
     position: fixed;
@@ -162,6 +225,23 @@
   <span class="iconify" data-icon="mdi:home" data-width="50" data-height="50"></span>
 </a>
 </div>
+
+<script>
+    document.getElementById('profile_picture').addEventListener('change', function () {
+        const fileName = this.files[0] ? this.files[0].name : '';
+        const fileNameSpan = document.getElementById('file-name');
+        const uploadText = document.querySelector('.upload-text');
+
+        if (fileName) {
+            fileNameSpan.textContent = fileName;
+            fileNameSpan.style.display = 'inline';
+            uploadText.style.display = 'none';
+        } else {
+            fileNameSpan.style.display = 'none';
+            uploadText.style.display = 'inline';
+        }
+    });
+</script>
 
 </body>
 </html>

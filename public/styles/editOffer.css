@@ -1,0 +1,50 @@
+.edit-offer-container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.upload-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+}
+.logo-preview {
+    margin-top: 10px;
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+}
+.update-btn {
+    margin-top: 15px;
+    background: green;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+.back-btn {
+    margin-top: 15px;
+    text-align: center;
+}
+.iconify {
+    font-size: 24px;
+    cursor: pointer;
+}

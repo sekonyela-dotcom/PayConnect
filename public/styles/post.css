@@ -1,0 +1,129 @@
+body {
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding-left: 500px;
+    align-items: center;
+    justify-content: center;
+    display: absolute;
+    min-height: 120vh; 
+}
+.back-icon {
+    position: absolute;
+    bottom: 20px;
+    left: 100px;   
+}
+
+.back-icon a {
+    color: #28a745;
+    text-decoration: none;
+}
+
+.back-icon svg {
+    width: 50px;
+    height: 50px;
+}
+
+.container { 
+    max-width: 600px;
+    margin: 10px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background-color: #F5F5F5;
+    position: relative;
+}
+
+h2 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+h2 svg {
+    color: #28a745;
+    vertical-align: middle;
+}
+
+form {
+    display: absolute;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #555;
+}
+
+input[type="text"],
+input[type="url"],
+textarea {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.file-upload {
+    display: flex;
+    align-items: center;
+}
+
+.file-upload .iconify {
+    font-size: 20px;
+    color: #28a745;
+    margin-right: 10px;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+.file-upload .upload-text {
+    color: #28a745;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.submit-button,
+.reset-button {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 50%;
+}
+.success-message {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: 600;
+ }
+ .error-message{
+    color:red;
+ }
