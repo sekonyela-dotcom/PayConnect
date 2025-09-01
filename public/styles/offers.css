@@ -1,0 +1,130 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.offers-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 50px;
+    background: #fff;;
+    border-radius: 0px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0);
+}
+.offer-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #e9ecef;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.search-bar .iconify {
+    margin-right: 10px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+.offer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.offer-left,
+.offer-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.offer-left {
+    width: 45%;
+}
+
+.offer-right {
+    width: 50%;
+}
+
+.offer-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.company-logo,
+.company-logo-placeholder {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.offer-actions,
+.contact-icons {
+    display: flex;
+    gap: 50px;
+}
+
+.iconify {
+    font-size: 22px;
+    color: #28a745;
+    cursor: pointer;
+    fill: none;
+}
+
+.offer-description {
+    text-align: left;
+    background-color: #f2f2f2;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #444;
+}
+.success-message {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 12px 20px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: 600;
+ }
+ .back-icon {
+    position: absolute;
+    bottom: 20px;
+    left: 100px;   
+}
+
+.back-icon a {
+    color: #28a745;
+    text-decoration: none;
+}
+
+.back-icon svg {
+    width: 50px;
+    height: 50px;
+}

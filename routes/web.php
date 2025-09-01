@@ -12,7 +12,7 @@ use App\Http\Controllers\ChatController;
 
 Route::get('/', function () {
     return view('layouts.app');
-});
+})->name('landing');
 
 Route::get('/register', function () {
     return view('auth.register');

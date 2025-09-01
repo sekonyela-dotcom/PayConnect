@@ -5,37 +5,25 @@ namespace App\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use App\Models\User;
 
-class AccountDeletionMail extends Mailable
+class AccountDeletedMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public $user; // Accessible in the email view
+    public $user;
 
-    /**
-     * Create a new message instance.
-     *
-     * @param User $user
-     */
     public function __construct(User $user)
     {
         $this->user = $user;
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
     public function build()
     {
-        return $this->subject('Confirm Your Account Deletion')
-                    ->view('emails.account-deletion')
+        return $this->subject('Your PayConnect Account Has Been Deleted')
+                    ->view('emails.account-deleted')
                     ->with([
                         'user' => $this->user,
                     ]);
     }
 }
-

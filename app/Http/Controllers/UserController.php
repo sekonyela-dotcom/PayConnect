@@ -11,7 +11,7 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use App\Mail\AccountDeletionMail;
+use App\Mail\AccountDeletedMail; 
 
 
 class UserController extends Controller
@@ -83,12 +83,11 @@ class UserController extends Controller
             return redirect()->route('borrower.dashboard');
         }
     
-        // Optional: fallback if user_type is unknown
         return redirect()->route('login');
     }
     
 
-    // Log out a user
+   
     public function logout(Request $request)
     {
         Auth::logout();
@@ -98,7 +97,7 @@ class UserController extends Controller
         return redirect()->route('login');
     }
 
-    // Show account settings page
+
     public function edit()
     {
         return view('pages.account', [
@@ -106,7 +105,7 @@ class UserController extends Controller
         ]);
     }
 
-    // Update profile (except user_type)
+  
     public function update(Request $request)
     {
         $user = Auth::user();
@@ -144,19 +143,31 @@ class UserController extends Controller
         return back()->with('success', 'Profile updated successfully.');
     }
     
+  
+    
     public function destroy()
     {
         $user = Auth::user();
     
-        // Generate a unique deletion token
-        $user->delete_token = Str::random(60);
-        $user->save();
+        // Delete profile picture if exists
+        if ($user->profile_picture && Storage::disk('public')->exists($user->profile_picture)) {
+            Storage::disk('public')->delete($user->profile_picture);
+        }
     
-        // Send account deletion confirmation email
-        Mail::to($user->email)->send(new AccountDeletionMail($user));
+        // Send account deletion notification email
+        Mail::to($user->email)->send(new AccountDeletedMail($user));
     
-        return redirect()->back()->with('success', 'A confirmation email has been sent to your email. Please check it to complete account deletion.');
+        // Log out the user
+        Auth::logout();
+    
+        // Delete the user
+        $user->delete();
+    
+        return redirect('landing')->with('success', 'Your account has been deleted successfully.');
+
     }
+    
+    
     
  
 
